@@ -18,14 +18,16 @@ It shows, left to right:
 - **zsh**: the scripts are zsh (uses zsh-only features; not bash-compatible)
 - **[jq](https://jqlang.github.io/jq/)**: parses the JSON Claude Code pipes in
 - **git**: optional; the branch segment just disappears without it
-- **A [Nerd Font](https://www.nerdfonts.com/)** in your terminal: for the icons. Without one you'll see tofu boxes where the glyphs should be.
+- **A [Nerd Font](https://www.nerdfonts.com/)** in your terminal: for the icons. Without one you'll see tofu boxes where the glyphs should be ([install steps below](#installing-a-nerd-font)).
 - **A truecolor (24-bit) terminal** (recommended): the green→red gradient on the percentages uses 24-bit color. iTerm2, Warp, Kitty, WezTerm, Ghostty, and VS Code's terminal all support it; macOS Terminal.app does not, so on it those numbers just show in the default color (the rest of the line is unaffected).
 
 ## Install
 
-Put both scripts in the same directory (they must stay together; `statusline.sh` finds its refresher as a sibling). `~/.claude/` is the natural home:
+Clone the repo and copy both scripts into `~/.claude/` (they must stay together; `statusline.sh` finds its refresher as a sibling):
 
 ```sh
+git clone https://github.com/jacekradko/claude-statusline.git
+cd claude-statusline
 mkdir -p ~/.claude
 cp statusline.sh statusline-refresh.sh ~/.claude/
 chmod +x ~/.claude/statusline.sh ~/.claude/statusline-refresh.sh
@@ -44,6 +46,36 @@ Then point Claude Code at it in `~/.claude/settings.json`:
 ```
 
 Use an absolute path in `command`. Start a new Claude Code session (or `/statusline`) and the line should appear.
+
+## Installing a Nerd Font
+
+The glyphs only render if your terminal is set to a [Nerd Font](https://www.nerdfonts.com/). This is two steps, and the second is the one people miss: install the font, then point your terminal at it. If you skip the second step you'll see boxes (□) or question marks where the icons should be.
+
+**macOS (Homebrew):**
+
+```sh
+brew install --cask font-hack-nerd-font
+```
+
+Any Nerd Font works; browse alternatives with `brew search nerd-font` (e.g. `font-jetbrains-mono-nerd-font`, `font-fira-code-nerd-font`, `font-meslo-lg-nerd-font`).
+
+**Linux:**
+
+```sh
+mkdir -p ~/.local/share/fonts && cd ~/.local/share/fonts
+curl -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Hack.zip
+unzip -o Hack.zip && rm Hack.zip && fc-cache -f
+```
+
+**Windows / manual:** download a font from the [Nerd Fonts releases](https://github.com/ryanoasis/nerd-fonts/releases), unzip, then install the `.ttf` files (on Windows: select them, right-click, Install).
+
+Then set that font as your terminal's font:
+
+- **iTerm2:** Settings, Profiles, Text, Font
+- **Warp:** Settings, Appearance, Text, Font
+- **VS Code terminal:** add `"terminal.integrated.fontFamily": "Hack Nerd Font"` to settings.json
+- **Ghostty:** `font-family = "Hack Nerd Font"` in the config file
+- **Kitty / Alacritty / WezTerm / GNOME Terminal:** set the font in that terminal's config
 
 ## Configuration
 
