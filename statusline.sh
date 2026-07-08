@@ -133,14 +133,14 @@ BOLD=$'\e[1m'
 RST=$'\e[0m'
 
 # Nerd Font glyphs (requires a Nerd Font).
-G_SEP=$''        #
-G_FOLDER=$''     #
-G_BRANCH=$''     #
-G_WORKTREE=$''   #
-G_MODEL=$''      # microchip
-G_CTX=$''        # database
-G_BOLT=$''       # bolt
-G_CLOCK=$''      # hourglass
+G_SEP=$''        #
+G_FOLDER=$''     #
+G_BRANCH=$''     #
+G_WORKTREE=$''   #
+G_MODEL=$''      # microchip
+G_CTX=$''        # database
+G_BOLT=$''       # bolt
+G_CLOCK=$''      # hourglass
 G_DOT="●"
 
 # ── danger-gradient color for a 0–100 percentage ─────────────────────────────
