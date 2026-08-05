@@ -5,7 +5,7 @@
 #
 # Run it from a clone, or straight from the network:
 #   ./install.sh
-#   curl -fsSL https://raw.githubusercontent.com/jacekradko/claude-statusline/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/radkode/claude-statusline/main/install.sh | sh
 #
 # POSIX sh on purpose: the status line itself is zsh, but the installer has to run
 # under whatever `curl | sh` hands it.
@@ -17,7 +17,7 @@
 set -eu
 
 CLAUDE_DIR="${CLAUDE_DIR:-$HOME/.claude}"
-RAW_BASE="${RAW_BASE:-https://raw.githubusercontent.com/jacekradko/claude-statusline/main}"
+RAW_BASE="${RAW_BASE:-https://raw.githubusercontent.com/radkode/claude-statusline/main}"
 SCRIPTS="statusline.sh statusline-refresh.sh"
 
 say()  { printf '%s\n' "$*"; }

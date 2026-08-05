@@ -24,13 +24,13 @@ It shows, left to right:
 ## Install
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/jacekradko/claude-statusline/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/radkode/claude-statusline/main/install.sh | sh
 ```
 
 Or from a clone:
 
 ```sh
-git clone https://github.com/jacekradko/claude-statusline.git
+git clone https://github.com/radkode/claude-statusline.git
 cd claude-statusline
 ./install.sh
 ```
@@ -45,7 +45,7 @@ This is a status line *for* Claude Code, so you can hand it the job. Paste this 
 
 ```text
 Install the claude-statusline status line for me by running:
-  curl -fsSL https://raw.githubusercontent.com/jacekradko/claude-statusline/main/install.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/radkode/claude-statusline/main/install.sh | sh
 
 Then check whether a Nerd Font is installed. If not, install one: on macOS run
 `brew install --cask font-hack-nerd-font`; on Linux download Hack from
@@ -59,7 +59,7 @@ installing, tell me exactly where to select a Nerd Font in my terminal app.
 If you would rather not run the installer, copy both scripts into `~/.claude/` yourself (they must stay together; `statusline.sh` finds its refresher as a sibling):
 
 ```sh
-git clone https://github.com/jacekradko/claude-statusline.git
+git clone https://github.com/radkode/claude-statusline.git
 cd claude-statusline
 mkdir -p ~/.claude
 cp statusline.sh statusline-refresh.sh ~/.claude/
