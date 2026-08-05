@@ -23,39 +23,43 @@ It shows, left to right:
 
 ## Install
 
-### Easiest: let Claude Code install it
+```sh
+curl -fsSL https://raw.githubusercontent.com/radkode/claude-statusline/main/install.sh | sh
+```
 
-This is a status line *for* Claude Code, so the simplest install is to hand the job to Claude Code. Paste this into a session:
+Or from a clone:
+
+```sh
+git clone https://github.com/radkode/claude-statusline.git
+cd claude-statusline
+./install.sh
+```
+
+Either way the installer puts both scripts in `~/.claude/`, makes them executable, and merges the `statusLine` block into `~/.claude/settings.json`. It backs that file up first, leaves every other key alone, and refuses to touch it at all if it is not valid JSON. Set `CLAUDE_DIR` to install somewhere other than `~/.claude`.
+
+Then restart Claude Code (or run `/statusline`), and make sure your terminal is set to a [Nerd Font](#installing-a-nerd-font) or the icons will render as boxes.
+
+### Let Claude Code do it
+
+This is a status line *for* Claude Code, so you can hand it the job. Paste this into a session:
 
 ```text
-Install the claude-statusline status line for me:
+Install the claude-statusline status line for me by running:
+  curl -fsSL https://raw.githubusercontent.com/radkode/claude-statusline/main/install.sh | sh
 
-1. Download these two files into ~/.claude/ and make them executable (they must
-   stay together in the same directory):
-     https://raw.githubusercontent.com/jacekradko/claude-statusline/main/statusline.sh
-     https://raw.githubusercontent.com/jacekradko/claude-statusline/main/statusline-refresh.sh
-2. Merge this into ~/.claude/settings.json WITHOUT removing or overwriting any
-   existing keys (create the file if it's missing, and back it up first):
-     "statusLine": { "type": "command", "command": "zsh <ABSOLUTE path to ~/.claude/statusline.sh>", "refreshInterval": 30 }
-   Use my real home directory in the path, not a literal "~".
-3. Confirm zsh and jq are installed; warn me if either is missing.
-4. Check whether a Nerd Font is installed. If not, install one: on macOS run
-   `brew install --cask font-hack-nerd-font`; on Linux download Hack from
-   https://github.com/ryanoasis/nerd-fonts/releases into ~/.local/share/fonts and
-   run `fc-cache -f`. You can't change my terminal's font yourself, so after
-   installing, tell me exactly where to select a Nerd Font in my terminal app.
-5. Verify it works: pipe a small sample of Claude Code status JSON into
-   ~/.claude/statusline.sh and show me the rendered line. (A truecolor terminal is
-   recommended for the color gradient.)
-6. Then tell me to restart Claude Code or run /statusline to see it.
+Then check whether a Nerd Font is installed. If not, install one: on macOS run
+`brew install --cask font-hack-nerd-font`; on Linux download Hack from
+https://github.com/ryanoasis/nerd-fonts/releases into ~/.local/share/fonts and
+run `fc-cache -f`. You can't change my terminal's font yourself, so after
+installing, tell me exactly where to select a Nerd Font in my terminal app.
 ```
 
 ### Manual
 
-Clone the repo and copy both scripts into `~/.claude/` (they must stay together; `statusline.sh` finds its refresher as a sibling):
+If you would rather not run the installer, copy both scripts into `~/.claude/` yourself (they must stay together; `statusline.sh` finds its refresher as a sibling):
 
 ```sh
-git clone https://github.com/jacekradko/claude-statusline.git
+git clone https://github.com/radkode/claude-statusline.git
 cd claude-statusline
 mkdir -p ~/.claude
 cp statusline.sh statusline-refresh.sh ~/.claude/
