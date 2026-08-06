@@ -2,8 +2,6 @@
 
 A fast, good-looking [status line](https://docs.claude.com/en/docs/claude-code/statusline) for [Claude Code](https://claude.com/claude-code). Nerd Font icons, powerline separators, and a green→red danger gradient on the numbers that matter (context usage, rate-limit windows). The expensive git work is cached to disk and refreshed in the background, so the line stays responsive even in large monorepos.
 
-<!-- TODO before publishing: add a real terminal screenshot at docs/statusline.png and embed it here. -->
-
 It shows, left to right:
 
 -  **cwd**: current directory, collapsed to `a/b/c/…/leaf` when deep
